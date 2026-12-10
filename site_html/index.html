@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaning Page</title>
+    <link rel="stylesheet" href="menu.css">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="elements.css">
+    <link rel="stylesheet" href="classes.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Kenia&family=Permanent+Marker&display=swap" rel="stylesheet">
+</head>
+<script>
+    document.querySelector('.menu nav').addEventListener('click', function (event) {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+
+        const id = link.getAttribute('href').slice(1);
+        const destino = document.getElementById(id);
+
+        if (!destino) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        document.getElementById('close-menu').checked = false;
+        history.pushState(null, '', '#' + id);
+
+        requestAnimationFrame(function () {
+            destino.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+</script>
+<body>
+    <input id="close-menu" class="close-menu" type="checkbox" aria-label="Close menu" role="button">
+    <label class="close-menu-label" for="close-menu" title="close menu"></label>
+    <aside class="menu white-bg">
+    <section class="main-content menu-content">
+        <h1>
+            <a href="#home"
+               onclick="document.getElementById('close-menu').checked = false;">
+                LOGO
+            </a>
+        </h1>
+
+        <nav>
+            <ul onclick="document.getElementById('close-menu').checked = false;">
+                <li><a href="#intro">intro</a></li>
+                <li><a href="#grid-one">grid-one</a></li>
+                <li><a href="#gallery">gallery</a></li>
+                <li><a href="#grid-two">grid-two</a></li>
+                <li><a href="#pricing">pricing</a></li>
+                <li><a href="#contact">contact</a></li>
+            </ul>
+        </nav>
+    </section>
+</aside>
+
+    <div class="menu-spacing"></div>
+
+    <section id="home" class="intro main-bg section">
+        <div class="main-content intro-content">
+            <div class="intro-text-content">
+                <h2 class="branco">January brings us Firefox 85</h2>
+                <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Explicabo earum aut eos deserunt doloribus commodi! Ea consequuntur harum similique quam dolor praesentium veniam placeat illo quo, ab autem ex quisquam.</p>
+            </div>
+
+            <div class="intro-img">
+                <img src="javascript.svg" alt="Ilustração de HTML, CSS e JavaScript">
+            </div>
+        </div>
+    </section>
+
+    <section id="intro" class="white-bg section">
+        <div class="main-content top3-content">
+            <h2>top 3 jobs</h2>
+            <p class="preto">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt doloremque velit illum animi, a autem quas, sapiente ipsam iste maxime quo facere. Similique doloremque quibusdam expedita, molestiae incidunt facere corrupti.</p>
+            <p class="preto">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Cum, magnam perspiciatis! Libero maiores impedit soluta, inventore esse repudiandae ratione, doloribus suscipit consectetur hic veritatis praesentium reiciendis? Porro illo dicta labore.</p>
+            <p class="preto">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Molestiae quaerat velit esse excepturi rerum maxime non nemo quia atque harum ad provident officiis eaque facilis, minus corrupti eligendi ipsam. Nesciunt.</p>
+        </div>
+    </section>
+
+    <section id="grid-one" class="grid-one main-bg section">
+        <div class="main-content grid-one-content">
+            <h2 class="branco grid-main-heading">My Grid</h2>
+            <p class="grid-description">Uma breve descrição.</p>
+            <div class="grid">
+                <article>
+                    <h3 class="branco">Teste 1</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. In dicta ipsam voluptatem laudantium tempora culpa assumenda error soluta fuga </p>
+                </article>
+                <article>
+                    <h3 class="branco">Teste 2</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. In dicta ipsam voluptatem laudantium tempora culpa assumenda error soluta fuga </p>
+                </article>
+                <article>
+                    <h3 class="branco">Teste 3</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. In dicta ipsam voluptatem laudantium tempora culpa assumenda error soluta fuga </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="grid-one white-bg section">
+        <div class="main-content grid-one-content">
+            <h2 class="grid-main-heading">Gallery</h2>
+            <p class="preto grid-description">Uma breve descrição</p>
+            <div class="grid">
+                <div class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1702360373582-968d932ac789?auto=format&fit=crop&w=360&h=360&q=80" alt="Lago entre montanhas" width="260" height="260">
+                </div>
+                <div class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1721833963573-0bf0454d6a97?auto=format&fit=crop&w=360&h=360&q=80" alt="Paisagem de deserto" width="260" height="260">
+                </div>
+                <div class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1719531325944-4847e2d3e8a3?auto=format&fit=crop&w=360&h=360&q=80" alt="Floresta vista do alto" width="260" height="260">
+                </div>
+                <div class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1632335479115-1e3db2cdd262?auto=format&fit=crop&w=360&h=360&q=80" alt="Lago alpino" width="260" height="260">
+                </div>
+                <div class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1693051177382-c7025192175f?auto=format&fit=crop&w=360&h=360&q=80" alt="Montanhas com neve" width="260" height="260">
+                </div>
+                <div class="gallery-img">
+                    <img src="https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=360&h=360&q=80" alt="Montanhas refletidas no lago" width="260" height="260">
+                </div>
+            </div>
+        </div>
+    </section>
+
+        <section id="grid-two" class="grid-one main-bg section">
+        <div class="main-content grid-one-content">
+            <h2 class="branco grid-main-heading">RECENT JOBS</h2>
+            <p class="grid-description">Uma outra breve descrição.</p>
+            <div class="grid">
+                <article>
+                    <h3 class="branco">Place I</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. In dicta ipsam voluptatem laudantium tempora culpa assumenda error soluta fuga </p>
+                </article>
+                <article>
+                    <h3 class="branco">Place II</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. In dicta ipsam voluptatem laudantium tempora culpa assumenda error soluta fuga </p>
+                </article>
+                <article>
+                    <h3 class="branco">Place III</h3>
+                    <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. In dicta ipsam voluptatem laudantium tempora culpa assumenda error soluta fuga </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+        <section id="pricing" class="white-bg section">
+        <div class="main-content top3-content">
+            <h2>Pricing</h2>
+            <p class="preto">Lorem ipsum, dolor sit amet consectetur adipisicing elit. Deserunt doloremque velit illum animi, a autem quas, sapiente ipsam iste maxime quo facere. Similique doloremque quibusdam expedita, molestiae incidunt facere corrupti.</p>
+            <p class="preto">Lorem ipsum dolor, sit amet consectetur adipisicing elit. Cum, magnam perspiciatis! Libero maiores impedit soluta, inventore esse repudiandae ratione, doloribus suscipit consectetur hic veritatis praesentium reiciendis? Porro illo dicta labore.</p>
+            <div class="responsive-table">
+                <table>
+                    <caption>Pricing Table</caption>
+                    <thead>
+                        <tr>
+                            <th>Title 1</th>
+                            <th>Title 2</th>
+                            <th>Title 3</th>
+                            <th>Title 4</th>
+                            <th>Title 5</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Conteudo 1</td>
+                            <td>Conteudo 2</td>
+                            <td>Conteudo 3</td>
+                            <td>Conteudo 4</td>
+                            <td>Conteudo 5</td>
+                        </tr>
+                        <tr>
+                            <td>Conteudo 1</td>
+                            <td>Conteudo 2</td>
+                            <td>Conteudo 3</td>
+                            <td>Conteudo 4</td>
+                            <td>Conteudo 5</td>
+                        </tr>
+                        <tr>
+                            <td>Conteudo 1</td>
+                            <td>Conteudo 2</td>
+                            <td>Conteudo 3</td>
+                            <td>Conteudo 4</td>
+                            <td>Conteudo 5</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td></td>
+                            <td>Testando</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+    </section>
+
+     <section id="contact" class="intro main-bg section">
+        <div class="main-content intro-content">
+            <div class="intro-text-content">
+                <h2 class="branco">Contact place of the site</h2>
+                <p>Python 3+ completo: PySide6, Django, Selenium, Regexp, Testes, TDD, POO, Design Patterns GoF, algoritmos e programação
+                Classificação: 4,8 de 5
+                4,8
+                70.743 classificações
+                238.865
+                Alunos
+                141,5 horas
+                Total</p>
+            </div>
+
+            <div class="intro-img">
+                <img src="javascript.svg" alt="Ilustração de HTML, CSS e JavaScript">
+            </div>
+            <div class="contact-form branco">
+                <fieldset class="form-grid">
+                    <legend>Contact me</legend>
+
+                    <div class="form-group">
+                        <label for="fist-name">First name</label>
+                        <input type="text" name="first-name" id="first-name" placeholder="Your Name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="last-name">Last name</label>
+                        <input type="text" name="last-name" id="last-name" placeholder="Your Last Name">
+                    </div>
+
+                     <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" name="email" id="email" placeholder="Your Email">
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="message">Message</label>
+                        <textarea name="message" id="message" cols="30" rows="10" placeholder="Your Message"></textarea>
+                    </div>
+                    <div class="form-group full-width">
+                        <button type="submit">
+                            Send message
+                        </button>
+                    </div>
+                </fieldset>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer" class="footer white-bg">
+        <p><a rel="nofollow" target="_blank" href="#">Desenvolvido por Adriano Alcaraz</a></p>
+    </footer>
+
+    <a class="back-to-top" href="#home">⇧</a>
+
+</body>
+</html>
