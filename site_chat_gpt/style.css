@@ -611,7 +611,7 @@ a {
     }
 
     .site-footer {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1.1fr;
         justify-items: center;
         padding: 2rem 6vw;
     }
